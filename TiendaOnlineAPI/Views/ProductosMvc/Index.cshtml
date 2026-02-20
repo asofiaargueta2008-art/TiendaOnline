@@ -1,0 +1,45 @@
+﻿@model IEnumerable<TiendaOnlineAPI.Models.Producto>
+
+<h2>Listado de Productos</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Agregar Producto</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Categoría</th>
+            <th>Imagen</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nombre</td>
+                <td>@item.Descripcion</td>
+                <td>@item.Precio</td>
+                <td>@item.Categoria?.Nombre</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.UrlImage))
+                    {
+                        <img src="@item.UrlImage" alt="@item.Nombre" width="100" />
+                    }
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.ProductoId" class="btn btn-warning btn-sm">Editar</a>
+                    <form asp-action="Delete" asp-route-id="@item.ProductoId" method="post" style="display:inline;"
+                      onsubmit="return confirm('¿Seguro que querés eliminar este producto?');">
+                     <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
